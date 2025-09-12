@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Archivio fotografico — Giacomo Piermanni</title>
+<link rel="icon" type="image/jpg" href="favicon.jpg">
   <style>
     :root{ --fg:#111; --line:#ddd; }
 
     html,body{
       margin:0; background:#fff; color:var(--fg);
       font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-      overflow-x:hidden;
+      overflow-x:hidden; /* niente scroll orizzontale */
     }
 
     /* Header fisso */
@@ -30,17 +31,13 @@
     /* Griglia */
     .grid{
       max-width:1400px; margin:0 auto 20px; padding:10px 20px;
-      display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px;
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:20px;
     }
-   .grid img{
-  width:100%;
-  aspect-ratio: 1 / 1;   /* QUADRATE */
-  height:auto;
-  object-fit:cover;       /* ritaglio elegante, niente deformazioni */
-  display:block;
-  cursor:zoom-in; background:#f4f4f4; transition:transform .15s ease;
-  content-visibility:auto; contain-intrinsic-size:300px 300px; /* placeholder quadrato */
-
+    .grid img{
+      width:100%; aspect-ratio:1/1; height:auto; /* tutte quadrate */
+      object-fit:cover; display:block;
+      cursor:zoom-in; background:#f4f4f4; transition:transform .15s ease;
+      content-visibility:auto; contain-intrinsic-size:300px 300px;
     }
     .grid img:hover{ transform:scale(1.03); }
 
@@ -52,7 +49,13 @@
       }
       header a{ font-size:14px; }
       .offset{ height:60px; }
-      .grid{ grid-template-columns:repeat(3,1fr); gap:8px; padding:10px 12px; }
+
+      /* Griglia 3 colonne */
+      .grid{
+        grid-template-columns:repeat(3,1fr);
+        gap:12px; padding:10px 12px;
+      }
+      .grid img{ height:auto; aspect-ratio:1/1; }
     }
 
     /* Lightbox */
@@ -71,7 +74,7 @@
     }
     .nav:hover{ opacity:1 } .prev{ left:16px } .next{ right:16px }
 
-    /* Pulsante X */
+    /* Pulsante X chiusura */
     .lb .close{
       position:absolute; top:16px; right:22px;
       font-size:36px; line-height:1; font-weight:700;
@@ -81,7 +84,7 @@
     }
     .lb .close:hover{ background:rgba(0,0,0,.65) }
 
-    /* Mobile: niente frecce, tap-zone */
+    /* Mobile: nascondi frecce, usa tap-zone */
     @media (hover:none){
       .nav{ display:none }
       .tap-zone{ position:absolute; top:0; bottom:0; width:28vw; z-index:20500 }
@@ -98,157 +101,157 @@
   </header>
   <div class="offset" aria-hidden="true"></div>
 
-  <!-- Griglia con thumbs -->
+  <!-- Griglia con immagini (THUMBS in src, ORIGINALI in data-full) -->
   <main class="grid" id="grid">
 
     <!-- Aosta -->
-    <img src="img/thumbs/Aosta-1.jpg" data-full="img/Aosta-1.jpg" alt="Aosta 1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-2.jpg" data-full="img/Aosta-2.jpg" alt="Aosta 2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-3.jpg" data-full="img/Aosta-3.jpg" alt="Aosta 3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-4.jpg" data-full="img/Aosta-4.jpg" alt="Aosta 4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-5.jpg" data-full="img/Aosta-5.jpg" alt="Aosta 5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-6.jpg" data-full="img/Aosta-6.jpg" alt="Aosta 6" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-7.jpg" data-full="img/Aosta-7.jpg" alt="Aosta 7" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-8.jpg" data-full="img/Aosta-8.jpg" alt="Aosta 8" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-9.jpg" data-full="img/Aosta-9.jpg" alt="Aosta 9" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-10.jpg" data-full="img/Aosta-10.jpg" alt="Aosta 10" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-11.jpg" data-full="img/Aosta-11.jpg" alt="Aosta 11" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-12.jpg" data-full="img/Aosta-12.jpg" alt="Aosta 12" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-13.jpg" data-full="img/Aosta-13.jpg" alt="Aosta 13" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Aosta-14.jpg" data-full="img/Aosta-14.jpg" alt="Aosta 14" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Aosta-1.jpg" data-full="img/Aosta-1.jpg" alt="Aosta 1">
+    <img src="img/thumbs/Aosta-2.jpg" data-full="img/Aosta-2.jpg" alt="Aosta 2">
+    <img src="img/thumbs/Aosta-3.jpg" data-full="img/Aosta-3.jpg" alt="Aosta 3">
+    <img src="img/thumbs/Aosta-4.jpg" data-full="img/Aosta-4.jpg" alt="Aosta 4">
+    <img src="img/thumbs/Aosta-5.jpg" data-full="img/Aosta-5.jpg" alt="Aosta 5">
+    <img src="img/thumbs/Aosta-6.jpg" data-full="img/Aosta-6.jpg" alt="Aosta 6">
+    <img src="img/thumbs/Aosta-7.jpg" data-full="img/Aosta-7.jpg" alt="Aosta 7">
+    <img src="img/thumbs/Aosta-8.jpg" data-full="img/Aosta-8.jpg" alt="Aosta 8">
+    <img src="img/thumbs/Aosta-9.jpg" data-full="img/Aosta-9.jpg" alt="Aosta 9">
+    <img src="img/thumbs/Aosta-10.jpg" data-full="img/Aosta-10.jpg" alt="Aosta 10">
+    <img src="img/thumbs/Aosta-11.jpg" data-full="img/Aosta-11.jpg" alt="Aosta 11">
+    <img src="img/thumbs/Aosta-12.jpg" data-full="img/Aosta-12.jpg" alt="Aosta 12">
+    <img src="img/thumbs/Aosta-13.jpg" data-full="img/Aosta-13.jpg" alt="Aosta 13">
+    <img src="img/thumbs/Aosta-14.jpg" data-full="img/Aosta-14.jpg" alt="Aosta 14">
 
     <!-- Castelluccio 01 -->
-    <img src="img/thumbs/Castelluccio 01-1.jpg" data-full="img/Castelluccio 01-1.jpg" alt="Castelluccio 01-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-3.jpg" data-full="img/Castelluccio 01-3.jpg" alt="Castelluccio 01-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-4.jpg" data-full="img/Castelluccio 01-4.jpg" alt="Castelluccio 01-4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-5.jpg" data-full="img/Castelluccio 01-5.jpg" alt="Castelluccio 01-5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-6.jpg" data-full="img/Castelluccio 01-6.jpg" alt="Castelluccio 01-6" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-7.jpg" data-full="img/Castelluccio 01-7.jpg" alt="Castelluccio 01-7" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-9.jpg" data-full="img/Castelluccio 01-9.jpg" alt="Castelluccio 01-9" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-10.jpg" data-full="img/Castelluccio 01-10.jpg" alt="Castelluccio 01-10" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-11.jpg" data-full="img/Castelluccio 01-11.jpg" alt="Castelluccio 01-11" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-12.jpg" data-full="img/Castelluccio 01-12.jpg" alt="Castelluccio 01-12" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-13.jpg" data-full="img/Castelluccio 01-13.jpg" alt="Castelluccio 01-13" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-14.jpg" data-full="img/Castelluccio 01-14.jpg" alt="Castelluccio 01-14" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 01-15.jpg" data-full="img/Castelluccio 01-15.jpg" alt="Castelluccio 01-15" loading="lazy" decoding="async" width="400" height="267">
-    
-    <!-- Castelluccio 03 -->
-    <img src="img/thumbs/Castelluccio 03-1.jpg" data-full="img/Castelluccio 03-1.jpg" alt="Castelluccio 03-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-2.jpg" data-full="img/Castelluccio 03-2.jpg" alt="Castelluccio 03-2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-3.jpg" data-full="img/Castelluccio 03-3.jpg" alt="Castelluccio 03-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-4.jpg" data-full="img/Castelluccio 03-4.jpg" alt="Castelluccio 03-4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-5.jpg" data-full="img/Castelluccio 03-5.jpg" alt="Castelluccio 03-5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-6.jpg" data-full="img/Castelluccio 03-6.jpg" alt="Castelluccio 03-6" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-7.jpg" data-full="img/Castelluccio 03-7.jpg" alt="Castelluccio 03-7" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-8.jpg" data-full="img/Castelluccio 03-8.jpg" alt="Castelluccio 03-8" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Castelluccio 03-9.jpg" data-full="img/Castelluccio 03-9.jpg" alt="Castelluccio 03-9" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Castelluccio 01-1.jpg" data-full="img/Castelluccio 01-1.jpg" alt="Castelluccio 01-1">
+    <img src="img/thumbs/Castelluccio 01-3.jpg" data-full="img/Castelluccio 01-3.jpg" alt="Castelluccio 01-3">
+    <img src="img/thumbs/Castelluccio 01-4.jpg" data-full="img/Castelluccio 01-4.jpg" alt="Castelluccio 01-4">
+    <img src="img/thumbs/Castelluccio 01-5.jpg" data-full="img/Castelluccio 01-5.jpg" alt="Castelluccio 01-5">
+    <img src="img/thumbs/Castelluccio 01-6.jpg" data-full="img/Castelluccio 01-6.jpg" alt="Castelluccio 01-6">
+    <img src="img/thumbs/Castelluccio 01-7.jpg" data-full="img/Castelluccio 01-7.jpg" alt="Castelluccio 01-7">
+    <img src="img/thumbs/Castelluccio 01-9.jpg" data-full="img/Castelluccio 01-9.jpg" alt="Castelluccio 01-9">
+    <img src="img/thumbs/Castelluccio 01-10.jpg" data-full="img/Castelluccio 01-10.jpg" alt="Castelluccio 01-10">
+    <img src="img/thumbs/Castelluccio 01-11.jpg" data-full="img/Castelluccio 01-11.jpg" alt="Castelluccio 01-11">
+    <img src="img/thumbs/Castelluccio 01-12.jpg" data-full="img/Castelluccio 01-12.jpg" alt="Castelluccio 01-12">
+    <img src="img/thumbs/Castelluccio 01-13.jpg" data-full="img/Castelluccio 01-13.jpg" alt="Castelluccio 01-13">
+    <img src="img/thumbs/Castelluccio 01-14.jpg" data-full="img/Castelluccio 01-14.jpg" alt="Castelluccio 01-14">
+    <img src="img/thumbs/Castelluccio 01-15.jpg" data-full="img/Castelluccio 01-15.jpg" alt="Castelluccio 01-15">
 
-    <!-- Castelluccio 04 -->
-<img src="img/thumbs/Castelluccio-04-1.jpg" data-full="img/Castelluccio-04-1.jpg" alt="Castelluccio 04-1" loading="lazy" decoding="async">
-<img src="img/thumbs/Castelluccio-04-2.jpg" data-full="img/Castelluccio-04-2.jpg" alt="Castelluccio 04-2" loading="lazy" decoding="async">
-<img src="img/thumbs/Castelluccio-04-3.jpg" data-full="img/Castelluccio-04-3.jpg" alt="Castelluccio 04-3" loading="lazy" decoding="async">
-<img src="img/thumbs/Castelluccio-04-4.jpg" data-full="img/Castelluccio-04-4.jpg" alt="Castelluccio 04-4" loading="lazy" decoding="async">
-<img src="img/thumbs/Castelluccio-04-5.jpg" data-full="img/Castelluccio-04-5.jpg" alt="Castelluccio 04-5" loading="lazy" decoding="async">
-<img src="img/thumbs/Castelluccio-04-6.jpg" data-full="img/Castelluccio-04-6.jpg" alt="Castelluccio 04-6" loading="lazy" decoding="async">
-    
+    <!-- Castelluccio 03 -->
+    <img src="img/thumbs/Castelluccio 03-1.jpg" data-full="img/Castelluccio 03-1.jpg" alt="Castelluccio 03-1">
+    <img src="img/thumbs/Castelluccio 03-2.jpg" data-full="img/Castelluccio 03-2.jpg" alt="Castelluccio 03-2">
+    <img src="img/thumbs/Castelluccio 03-3.jpg" data-full="img/Castelluccio 03-3.jpg" alt="Castelluccio 03-3">
+    <img src="img/thumbs/Castelluccio 03-4.jpg" data-full="img/Castelluccio 03-4.jpg" alt="Castelluccio 03-4">
+    <img src="img/thumbs/Castelluccio 03-5.jpg" data-full="img/Castelluccio 03-5.jpg" alt="Castelluccio 03-5">
+    <img src="img/thumbs/Castelluccio 03-6.jpg" data-full="img/Castelluccio 03-6.jpg" alt="Castelluccio 03-6">
+    <img src="img/thumbs/Castelluccio 03-7.jpg" data-full="img/Castelluccio 03-7.jpg" alt="Castelluccio 03-7">
+    <img src="img/thumbs/Castelluccio 03-8.jpg" data-full="img/Castelluccio 03-8.jpg" alt="Castelluccio 03-8">
+    <img src="img/thumbs/Castelluccio 03-9.jpg" data-full="img/Castelluccio 03-9.jpg" alt="Castelluccio 03-9">
+
+    <!-- Castelluccio 04 (nuove) -->
+    <img src="img/thumbs/Castelluccio-04-1.jpg" data-full="img/Castelluccio-04-1.jpg" alt="Castelluccio 04-1">
+    <img src="img/thumbs/Castelluccio-04-2.jpg" data-full="img/Castelluccio-04-2.jpg" alt="Castelluccio 04-2">
+    <img src="img/thumbs/Castelluccio-04-3.jpg" data-full="img/Castelluccio-04-3.jpg" alt="Castelluccio 04-3">
+    <img src="img/thumbs/Castelluccio-04-4.jpg" data-full="img/Castelluccio-04-4.jpg" alt="Castelluccio 04-4">
+    <img src="img/thumbs/Castelluccio-04-5.jpg" data-full="img/Castelluccio-04-5.jpg" alt="Castelluccio 04-5">
+    <img src="img/thumbs/Castelluccio-04-6.jpg" data-full="img/Castelluccio-04-6.jpg" alt="Castelluccio 04-6">
+
     <!-- Celle + Croazia -->
-    <img src="img/thumbs/Celle-2.jpg" data-full="img/Celle-2.jpg" alt="Celle 2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Croazia-1.jpg" data-full="img/Croazia-1.jpg" alt="Croazia 1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Croazia-2.jpg" data-full="img/Croazia-2.jpg" alt="Croazia 2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Croazia-3.jpg" data-full="img/Croazia-3.jpg" alt="Croazia 3" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Celle-2.jpg" data-full="img/Celle-2.jpg" alt="Celle 2">
+    <img src="img/thumbs/Croazia-1.jpg" data-full="img/Croazia-1.jpg" alt="Croazia 1">
+    <img src="img/thumbs/Croazia-2.jpg" data-full="img/Croazia-2.jpg" alt="Croazia 2">
+    <img src="img/thumbs/Croazia-3.jpg" data-full="img/Croazia-3.jpg" alt="Croazia 3">
 
     <!-- Davide -->
-    <img src="img/thumbs/Davide-1.jpg" data-full="img/Davide-1.jpg" alt="Davide 1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Davide-2.jpg" data-full="img/Davide-2.jpg" alt="Davide 2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Davide-3.jpg" data-full="img/Davide-3.jpg" alt="Davide 3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Davide-4.jpg" data-full="img/Davide-4.jpg" alt="Davide 4" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Davide-1.jpg" data-full="img/Davide-1.jpg" alt="Davide 1">
+    <img src="img/thumbs/Davide-2.jpg" data-full="img/Davide-2.jpg" alt="Davide 2">
+    <img src="img/thumbs/Davide-3.jpg" data-full="img/Davide-3.jpg" alt="Davide 3">
+    <img src="img/thumbs/Davide-4.jpg" data-full="img/Davide-4.jpg" alt="Davide 4">
 
-        <!-- Elena -->
-    <img src="img/thumbs/Elena 01-1.jpg" data-full="img/Elena 01-1.jpg" alt="Elena 01-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 01-2.jpg" data-full="img/Elena 01-2.jpg" alt="Elena 01-2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 01-3.jpg" data-full="img/Elena 01-3.jpg" alt="Elena 01-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 01-4.jpg" data-full="img/Elena 01-4.jpg" alt="Elena 01-4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 01-5.jpg" data-full="img/Elena 01-5.jpg" alt="Elena 01-5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 02-1.jpg" data-full="img/Elena 02-1.jpg" alt="Elena 02-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 02-2.jpg" data-full="img/Elena 02-2.jpg" alt="Elena 02-2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 02-3.jpg" data-full="img/Elena 02-3.jpg" alt="Elena 02-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Elena 02-4.jpg" data-full="img/Elena 02-4.jpg" alt="Elena 02-4" loading="lazy" decoding="async" width="400" height="267">
+    <!-- Elena -->
+    <img src="img/thumbs/Elena 01-1.jpg" data-full="img/Elena 01-1.jpg" alt="Elena 01-1">
+    <img src="img/thumbs/Elena 01-2.jpg" data-full="img/Elena 01-2.jpg" alt="Elena 01-2">
+    <img src="img/thumbs/Elena 01-3.jpg" data-full="img/Elena 01-3.jpg" alt="Elena 01-3">
+    <img src="img/thumbs/Elena 01-4.jpg" data-full="img/Elena 01-4.jpg" alt="Elena 01-4">
+    <img src="img/thumbs/Elena 01-5.jpg" data-full="img/Elena 01-5.jpg" alt="Elena 01-5">
+    <img src="img/thumbs/Elena 02-1.jpg" data-full="img/Elena 02-1.jpg" alt="Elena 02-1">
+    <img src="img/thumbs/Elena 02-2.jpg" data-full="img/Elena 02-2.jpg" alt="Elena 02-2">
+    <img src="img/thumbs/Elena 02-3.jpg" data-full="img/Elena 02-3.jpg" alt="Elena 02-3">
+    <img src="img/thumbs/Elena 02-4.jpg" data-full="img/Elena 02-4.jpg" alt="Elena 02-4">
 
     <!-- Gabriele + Matteo -->
-    <img src="img/thumbs/Gabriele-1.jpg" data-full="img/Gabriele-1.jpg" alt="Gabriele 1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Gabriele-2.jpg" data-full="img/Gabriele-2.jpg" alt="Gabriele 2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Matteo-1.jpg" data-full="img/Matteo-1.jpg" alt="Matteo 1" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Gabriele-1.jpg" data-full="img/Gabriele-1.jpg" alt="Gabriele 1">
+    <img src="img/thumbs/Gabriele-2.jpg" data-full="img/Gabriele-2.jpg" alt="Gabriele 2">
+    <img src="img/thumbs/Matteo-1.jpg" data-full="img/Matteo-1.jpg" alt="Matteo 1">
 
     <!-- Milano -->
-    <img src="img/thumbs/Milano 01-1.jpg" data-full="img/Milano 01-1.jpg" alt="Milano 01-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Milano 01-2.jpg" data-full="img/Milano 01-2.jpg" alt="Milano 01-2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Milano 01-3.jpg" data-full="img/Milano 01-3.jpg" alt="Milano 01-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Milano 01-4.jpg" data-full="img/Milano 01-4.jpg" alt="Milano 01-4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Milano 01-5.jpg" data-full="img/Milano 01-5.jpg" alt="Milano 01-5" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Milano 01-1.jpg" data-full="img/Milano 01-1.jpg" alt="Milano 01-1">
+    <img src="img/thumbs/Milano 01-2.jpg" data-full="img/Milano 01-2.jpg" alt="Milano 01-2">
+    <img src="img/thumbs/Milano 01-3.jpg" data-full="img/Milano 01-3.jpg" alt="Milano 01-3">
+    <img src="img/thumbs/Milano 01-4.jpg" data-full="img/Milano 01-4.jpg" alt="Milano 01-4">
+    <img src="img/thumbs/Milano 01-5.jpg" data-full="img/Milano 01-5.jpg" alt="Milano 01-5">
 
     <!-- Praga -->
-    <img src="img/thumbs/Praga-1.jpg" data-full="img/Praga-1.jpg" alt="Praga 1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Praga-2.jpg" data-full="img/Praga-2.jpg" alt="Praga 2" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Praga-1.jpg" data-full="img/Praga-1.jpg" alt="Praga 1">
+    <img src="img/thumbs/Praga-2.jpg" data-full="img/Praga-2.jpg" alt="Praga 2">
 
     <!-- Sardegna -->
-    <img src="img/thumbs/Sardegna-1.jpg" data-full="img/Sardegna-1.jpg" alt="Sardegna 1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-2.jpg" data-full="img/Sardegna-2.jpg" alt="Sardegna 2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-3.jpg" data-full="img/Sardegna-3.jpg" alt="Sardegna 3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-4.jpg" data-full="img/Sardegna-4.jpg" alt="Sardegna 4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-5.jpg" data-full="img/Sardegna-5.jpg" alt="Sardegna 5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-6.jpg" data-full="img/Sardegna-6.jpg" alt="Sardegna 6" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-7.jpg" data-full="img/Sardegna-7.jpg" alt="Sardegna 7" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-8.jpg" data-full="img/Sardegna-8.jpg" alt="Sardegna 8" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-9.jpg" data-full="img/Sardegna-9.jpg" alt="Sardegna 9" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-10.jpg" data-full="img/Sardegna-10.jpg" alt="Sardegna 10" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-11.jpg" data-full="img/Sardegna-11.jpg" alt="Sardegna 11" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-12.jpg" data-full="img/Sardegna-12.jpg" alt="Sardegna 12" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-13.jpg" data-full="img/Sardegna-13.jpg" alt="Sardegna 13" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-14.jpg" data-full="img/Sardegna-14.jpg" alt="Sardegna 14" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-15.jpg" data-full="img/Sardegna-15.jpg" alt="Sardegna 15" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sardegna-16.jpg" data-full="img/Sardegna-16.jpg" alt="Sardegna 16" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Sardegna-1.jpg" data-full="img/Sardegna-1.jpg" alt="Sardegna 1">
+    <img src="img/thumbs/Sardegna-2.jpg" data-full="img/Sardegna-2.jpg" alt="Sardegna 2">
+    <img src="img/thumbs/Sardegna-3.jpg" data-full="img/Sardegna-3.jpg" alt="Sardegna 3">
+    <img src="img/thumbs/Sardegna-4.jpg" data-full="img/Sardegna-4.jpg" alt="Sardegna 4">
+    <img src="img/thumbs/Sardegna-5.jpg" data-full="img/Sardegna-5.jpg" alt="Sardegna 5">
+    <img src="img/thumbs/Sardegna-6.jpg" data-full="img/Sardegna-6.jpg" alt="Sardegna 6">
+    <img src="img/thumbs/Sardegna-7.jpg" data-full="img/Sardegna-7.jpg" alt="Sardegna 7">
+    <img src="img/thumbs/Sardegna-8.jpg" data-full="img/Sardegna-8.jpg" alt="Sardegna 8">
+    <img src="img/thumbs/Sardegna-9.jpg" data-full="img/Sardegna-9.jpg" alt="Sardegna 9">
+    <img src="img/thumbs/Sardegna-10.jpg" data-full="img/Sardegna-10.jpg" alt="Sardegna 10">
+    <img src="img/thumbs/Sardegna-11.jpg" data-full="img/Sardegna-11.jpg" alt="Sardegna 11">
+    <img src="img/thumbs/Sardegna-12.jpg" data-full="img/Sardegna-12.jpg" alt="Sardegna 12">
+    <img src="img/thumbs/Sardegna-13.jpg" data-full="img/Sardegna-13.jpg" alt="Sardegna 13">
+    <img src="img/thumbs/Sardegna-14.jpg" data-full="img/Sardegna-14.jpg" alt="Sardegna 14">
+    <img src="img/thumbs/Sardegna-15.jpg" data-full="img/Sardegna-15.jpg" alt="Sardegna 15">
+    <img src="img/thumbs/Sardegna-16.jpg" data-full="img/Sardegna-16.jpg" alt="Sardegna 16">
 
     <!-- Sibilla -->
-    <img src="img/thumbs/Sibilla-1.jpg" data-full="img/Sibilla-1.jpg" alt="Sibilla 1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sibilla-2.jpg" data-full="img/Sibilla-2.jpg" alt="Sibilla 2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sibilla-3.jpg" data-full="img/Sibilla-3.jpg" alt="Sibilla 3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sibilla-4.jpg" data-full="img/Sibilla-4.jpg" alt="Sibilla 4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sibilla-5.jpg" data-full="img/Sibilla-5.jpg" alt="Sibilla 5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Sibilla-6.jpg" data-full="img/Sibilla-6.jpg" alt="Sibilla 6" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Sibilla-1.jpg" data-full="img/Sibilla-1.jpg" alt="Sibilla 1">
+    <img src="img/thumbs/Sibilla-2.jpg" data-full="img/Sibilla-2.jpg" alt="Sibilla 2">
+    <img src="img/thumbs/Sibilla-3.jpg" data-full="img/Sibilla-3.jpg" alt="Sibilla 3">
+    <img src="img/thumbs/Sibilla-4.jpg" data-full="img/Sibilla-4.jpg" alt="Sibilla 4">
+    <img src="img/thumbs/Sibilla-5.jpg" data-full="img/Sibilla-5.jpg" alt="Sibilla 5">
+    <img src="img/thumbs/Sibilla-6.jpg" data-full="img/Sibilla-6.jpg" alt="Sibilla 6">
 
-        <!-- Torino 01 -->
-    <img src="img/thumbs/Torino 01-1.jpg" data-full="img/Torino 01-1.jpg" alt="Torino 01-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 01-2.jpg" data-full="img/Torino 01-2.jpg" alt="Torino 01-2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 01-3.jpg" data-full="img/Torino 01-3.jpg" alt="Torino 01-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 01-4.jpg" data-full="img/Torino 01-4.jpg" alt="Torino 01-4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 01-5.jpg" data-full="img/Torino 01-5.jpg" alt="Torino 01-5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 01-6.jpg" data-full="img/Torino 01-6.jpg" alt="Torino 01-6" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 01-7.jpg" data-full="img/Torino 01-7.jpg" alt="Torino 01-7" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 01-8.jpg" data-full="img/Torino 01-8.jpg" alt="Torino 01-8" loading="lazy" decoding="async" width="400" height="267">
+    <!-- Torino 01 -->
+    <img src="img/thumbs/Torino 01-1.jpg" data-full="img/Torino 01-1.jpg" alt="Torino 01-1">
+    <img src="img/thumbs/Torino 01-2.jpg" data-full="img/Torino 01-2.jpg" alt="Torino 01-2">
+    <img src="img/thumbs/Torino 01-3.jpg" data-full="img/Torino 01-3.jpg" alt="Torino 01-3">
+    <img src="img/thumbs/Torino 01-4.jpg" data-full="img/Torino 01-4.jpg" alt="Torino 01-4">
+    <img src="img/thumbs/Torino 01-5.jpg" data-full="img/Torino 01-5.jpg" alt="Torino 01-5">
+    <img src="img/thumbs/Torino 01-6.jpg" data-full="img/Torino 01-6.jpg" alt="Torino 01-6">
+    <img src="img/thumbs/Torino 01-7.jpg" data-full="img/Torino 01-7.jpg" alt="Torino 01-7">
+    <img src="img/thumbs/Torino 01-8.jpg" data-full="img/Torino 01-8.jpg" alt="Torino 01-8">
 
     <!-- Torino 02 -->
-    <img src="img/thumbs/Torino 02-1.jpg" data-full="img/Torino 02-1.jpg" alt="Torino 02-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-2.jpg" data-full="img/Torino 02-2.jpg" alt="Torino 02-2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-3.jpg" data-full="img/Torino 02-3.jpg" alt="Torino 02-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-4.jpg" data-full="img/Torino 02-4.jpg" alt="Torino 02-4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-5.jpg" data-full="img/Torino 02-5.jpg" alt="Torino 02-5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-6.jpg" data-full="img/Torino 02-6.jpg" alt="Torino 02-6" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-7.jpg" data-full="img/Torino 02-7.jpg" alt="Torino 02-7" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-8.jpg" data-full="img/Torino 02-8.jpg" alt="Torino 02-8" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-9.jpg" data-full="img/Torino 02-9.jpg" alt="Torino 02-9" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-10.jpg" data-full="img/Torino 02-10.jpg" alt="Torino 02-10" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-11.jpg" data-full="img/Torino 02-11.jpg" alt="Torino 02-11" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 02-12.jpg" data-full="img/Torino 02-12.jpg" alt="Torino 02-12" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Torino 02-1.jpg" data-full="img/Torino 02-1.jpg" alt="Torino 02-1">
+    <img src="img/thumbs/Torino 02-2.jpg" data-full="img/Torino 02-2.jpg" alt="Torino 02-2">
+    <img src="img/thumbs/Torino 02-3.jpg" data-full="img/Torino 02-3.jpg" alt="Torino 02-3">
+    <img src="img/thumbs/Torino 02-4.jpg" data-full="img/Torino 02-4.jpg" alt="Torino 02-4">
+    <img src="img/thumbs/Torino 02-5.jpg" data-full="img/Torino 02-5.jpg" alt="Torino 02-5">
+    <img src="img/thumbs/Torino 02-6.jpg" data-full="img/Torino 02-6.jpg" alt="Torino 02-6">
+    <img src="img/thumbs/Torino 02-7.jpg" data-full="img/Torino 02-7.jpg" alt="Torino 02-7">
+    <img src="img/thumbs/Torino 02-8.jpg" data-full="img/Torino 02-8.jpg" alt="Torino 02-8">
+    <img src="img/thumbs/Torino 02-9.jpg" data-full="img/Torino 02-9.jpg" alt="Torino 02-9">
+    <img src="img/thumbs/Torino 02-10.jpg" data-full="img/Torino 02-10.jpg" alt="Torino 02-10">
+    <img src="img/thumbs/Torino 02-11.jpg" data-full="img/Torino 02-11.jpg" alt="Torino 02-11">
+    <img src="img/thumbs/Torino 02-12.jpg" data-full="img/Torino 02-12.jpg" alt="Torino 02-12">
 
     <!-- Torino 03 -->
-    <img src="img/thumbs/Torino 03-1.jpg" data-full="img/Torino 03-1.jpg" alt="Torino 03-1" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 03-2.jpg" data-full="img/Torino 03-2.jpg" alt="Torino 03-2" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 03-3.jpg" data-full="img/Torino 03-3.jpg" alt="Torino 03-3" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 03-4.jpg" data-full="img/Torino 03-4.jpg" alt="Torino 03-4" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 03-5.jpg" data-full="img/Torino 03-5.jpg" alt="Torino 03-5" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 03-6.jpg" data-full="img/Torino 03-6.jpg" alt="Torino 03-6" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 03-7.jpg" data-full="img/Torino 03-7.jpg" alt="Torino 03-7" loading="lazy" decoding="async" width="400" height="267">
-    <img src="img/thumbs/Torino 03-8.jpg" data-full="img/Torino 03-8.jpg" alt="Torino 03-8" loading="lazy" decoding="async" width="400" height="267">
+    <img src="img/thumbs/Torino 03-1.jpg" data-full="img/Torino 03-1.jpg" alt="Torino 03-1">
+    <img src="img/thumbs/Torino 03-2.jpg" data-full="img/Torino 03-2.jpg" alt="Torino 03-2">
+    <img src="img/thumbs/Torino 03-3.jpg" data-full="img/Torino 03-3.jpg" alt="Torino 03-3">
+    <img src="img/thumbs/Torino 03-4.jpg" data-full="img/Torino 03-4.jpg" alt="Torino 03-4">
+    <img src="img/thumbs/Torino 03-5.jpg" data-full="img/Torino 03-5.jpg" alt="Torino 03-5">
+    <img src="img/thumbs/Torino 03-6.jpg" data-full="img/Torino 03-6.jpg" alt="Torino 03-6">
+    <img src="img/thumbs/Torino 03-7.jpg" data-full="img/Torino 03-7.jpg" alt="Torino 03-7">
+    <img src="img/thumbs/Torino 03-8.jpg" data-full="img/Torino 03-8.jpg" alt="Torino 03-8">
 
   </main>
 
@@ -275,20 +278,20 @@
     let i=-1;
 
     thumbs.forEach(im=>{
+      im.loading='lazy'; im.decoding='async';
       im.addEventListener('click',()=>openLB(im));
     });
 
     function openLB(el){
       i=thumbs.indexOf(el);
-      const full = el.dataset.full || el.src;
-      lbImg.src=full;
+      lbImg.src=el.dataset.full || el.src;
       lb.classList.add('open');
       document.body.style.overflow='hidden';
 
       // Preload prossima immagine
       const nextI=(i+1)%thumbs.length;
       const nextFull=thumbs[nextI].dataset.full || thumbs[nextI].src;
-      const pre=new Image(); pre.src=nextFull;
+      const pre=new Image(); pre.decoding='async'; pre.src=nextFull;
     }
     function closeLB(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.src=''; }
     function next(){ if(!thumbs.length) return; i=(i+1)%thumbs.length; lbImg.src=thumbs[i].dataset.full || thumbs[i].src; }
@@ -320,7 +323,7 @@
       sx=sy=null;
     },{passive:true});
 
-    // Click su "Archivio fotografico" chiude la foto e torna su
+    // Click su "Archivio fotografico" chiude e torna in cima
     homeLink.addEventListener('click',(e)=>{
       e.preventDefault();
       closeLB();
